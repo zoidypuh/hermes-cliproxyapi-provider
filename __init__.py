@@ -269,6 +269,7 @@ def _build_profile(instance: _Instance, group: str | None) -> CLIProxyAPIProfile
         models_url=root + "/v1/models",
         auth_type="api_key",
     )
+    profile.supports_prompt_cache_key = api_mode == cpa.CHAT
     profile._cpa_instance = instance
     profile._cpa_group = group
     profile._cpa_sync()

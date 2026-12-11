@@ -123,6 +123,7 @@ class PluginTests(unittest.TestCase):
         self.assertEqual(set(profiles), {"cpa-t"})
         wide = profiles["cpa-t"]
         self.assertEqual(wide.api_mode, "chat_completions")
+        self.assertTrue(wide.supports_prompt_cache_key)
         self.assertEqual(wide.base_url, self.root + "/v1")
         self.assertEqual(wide.models_url, self.root + "/v1/models")
         self.assertEqual(wide.env_vars, ("T_KEY",))
